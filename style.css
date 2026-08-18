@@ -1,0 +1,154 @@
+/* =========================================================
+   EBANISTERÍA LEMAR - TEMA NEGRO + MADERA - FINAL
+   ========================================================= */
+:root {
+  --primary: #a66a3f;
+  --primary-dark: #6f4328;
+  --primary-light: #c58a5a;
+  --accent: #d2a06f;
+  --background: #0b0b0b;
+  --surface: #151515;
+  --surface-soft: #1b1b1b;
+  --text: #f5f1ed;
+  --text-soft: #b9afa7;
+  --text-muted: #81766e;
+  --border: #2c2927;
+  --success: #48b875;
+  --success-bg: #12261a;
+  --danger: #e04b3d;
+  --danger-bg: #2a1210;
+  --warning: #d99a31;
+  --blue: #4d82ed;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.25s ease;
+  --shadow-sm: 0 3px 14px rgba(0,0,0,0.35);
+  --shadow: 0 10px 30px rgba(0,0,0,0.45);
+  --shadow-lg: 0 20px 55px rgba(0,0,0,0.65);
+}
+
+/* RESET */
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Inter, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(166,106,63,0.15), transparent 35%),
+    radial-gradient(circle at 100% 100%, rgba(197,138,90,0.08), transparent 35%),
+    var(--background);
+  line-height: 1.6;
+}
+::-webkit-scrollbar { width:9px; }
+::-webkit-scrollbar-track { background:#111; }
+::-webkit-scrollbar-thumb { background:#49372b; border-radius:999px; }
+::-webkit-scrollbar-thumb:hover { background:var(--primary); }
+
+/* NAVBAR */
+.navbar {
+  position: sticky; top:0; z-index:1000;
+  min-height:74px; display:flex; align-items:center; justify-content:space-between;
+  padding:0 5%; background:rgba(12,12,12,0.96);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 4px 22px rgba(0,0,0,0.6);
+  backdrop-filter: blur(14px);
+}
+.logo { display:flex; align-items:center; gap:10px; color:#f3eee9; font-size:1.22rem; font-weight:850; letter-spacing:-0.02em; }
+.logo i { width:38px; height:38px; display:flex; align-items:center; justify-content:center; color:white; background:linear-gradient(135deg,var(--primary-dark),var(--primary-light)); border-radius:11px; box-shadow:0 5px 18px rgba(166,106,63,0.3); }
+.logo span { color:var(--primary-light); }
+.nav-links { display:flex; align-items:center; gap:0.35rem; list-style:none; }
+.nav-link { display:inline-flex; align-items:center; padding:0.55rem 0.85rem; color:var(--text-soft); border-radius:9px; font-size:0.9rem; font-weight:700; text-decoration:none; transition:all var(--transition); }
+.nav-link:hover { color:var(--accent); background:rgba(166,106,63,0.12); transform:translateY(-1px); }
+.nav-link.active { color:var(--accent); background:rgba(166,106,63,0.18); }
+
+/* CONTENEDOR Y SECCIONES */
+.container { width:min(1180px,92%); margin:0 auto; }
+.seccion-contenido { display:none; min-height:calc(100vh - 74px); padding:3rem 0 5rem; animation:aparecer 0.35s ease; }
+.seccion-contenido.active { display:block; }
+
+/* HERO */
+.hero {
+  position:relative; min-height:520px; display:flex; flex-direction:column; justify-content:center;
+  padding:5rem clamp(1.5rem,5vw,5rem); overflow:hidden; color:white;
+  border-radius:0 0 28px 28px;
+  background:linear-gradient(120deg,#050505,#17110d,#26170f);
+  border:1px solid #2a211c; box-shadow:var(--shadow-lg);
+}
+.hero h1 { max-width:780px; margin-bottom:1rem; font-size:clamp(2.3rem,5vw,4.2rem); line-height:1.08; font-weight:900; letter-spacing:-0.045em; z-index:2; }
+.hero p { max-width:700px; margin-bottom:1.8rem; color:rgba(255,255,255,0.72); font-size:1.05rem; z-index:2; }
+
+/* BOTONES */
+button { font-family:inherit; }
+.btn-primary, .btn-guardar, .btn-borrar, .btn-cancelar, .btn-editar { cursor:pointer; border:none; transition:all var(--transition); }
+.btn-primary { width:fit-content; display:inline-flex; gap:0.5rem; padding:0.85rem 1.45rem; color:white; background:linear-gradient(135deg,#c58a5a,#8e5835); border-radius:10px; font-weight:800; box-shadow:0 8px 22px rgba(0,0,0,0.45); }
+.btn-primary:hover { transform:translateY(-3px); box-shadow:0 13px 30px rgba(0,0,0,0.6); }
+.btn-guardar { display:inline-flex; align-items:center; gap:0.45rem; padding:0.78rem 1.2rem; color:white; background:linear-gradient(135deg,var(--primary-dark),var(--primary)); border-radius:9px; font-weight:800; box-shadow:0 6px 16px rgba(0,0,0,0.4); }
+.btn-guardar:hover { transform:translateY(-2px); box-shadow:0 10px 23px rgba(166,106,63,0.3); }
+.btn-borrar { display:inline-flex; gap:0.45rem; padding:0.65rem 1rem; color:white; background:linear-gradient(135deg,var(--danger),#9d2f27); border-radius:9px; font-weight:750; }
+.btn-cancelar { padding:0.78rem 1.15rem; color:white; background:#393531; border-radius:9px; font-weight:750; }
+
+/* CATALOGO */
+.filtro-categoria { display:flex; gap:0.55rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+.btn-filtro { padding:0.58rem 1rem; color:var(--text-soft); background:#151515; border:1px solid var(--border); border-radius:999px; font-size:0.86rem; font-weight:700; cursor:pointer; transition:all var(--transition); }
+.btn-filtro.active { color:white; background:linear-gradient(135deg,var(--primary-dark),var(--primary)); border-color:var(--primary); }
+.grid-productos { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1.4rem; }
+.card-producto { position:relative; overflow:hidden; background:linear-gradient(145deg,#181818,#111); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-sm); transition:all 0.3s ease; }
+.card-producto:hover { transform:translateY(-7px); border-color:#68452f; box-shadow:0 20px 50px rgba(0,0,0,0.7); }
+.producto-galeria { position:relative; height:250px; overflow:hidden; background:linear-gradient(135deg,#211c18,#111); }
+.producto-galeria img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease; }
+.card-producto:hover .producto-galeria img { transform:scale(1.055); }
+.indicador-fotos { position:absolute; top:12px; right:12px; padding:0.4rem 0.7rem; color:white; background:rgba(0,0,0,0.78); border:1px solid rgba(255,255,255,0.1); border-radius:999px; font-size:0.74rem; font-weight:750; backdrop-filter:blur(8px); }
+
+/* FORMULARIOS Y PANELES */
+.modulo-box, .login-box, .panel-box { background:linear-gradient(145deg,#171717,#101010); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:1.6rem; }
+.modulo-box h2, .modulo-box h3, .modulo-box h4 { color:var(--text); font-weight:850; letter-spacing:-0.025em; margin-bottom:1rem; }
+.modulo-box form, .login-box form { display:grid; gap:0.85rem; }
+label { color:#ddd5cf; font-size:0.84rem; font-weight:750; }
+input, select, textarea { width:100%; padding:0.78rem 0.9rem; color:var(--text); background:#0e0e0e; border:1px solid #332f2c; border-radius:9px; outline:none; font-size:0.92rem; transition:all var(--transition); }
+input:focus, select:focus, textarea:focus { border-color:var(--primary); background:#131313; box-shadow:0 0 0 3px rgba(166,106,63,0.13); }
+textarea { min-height:110px; resize:vertical; }
+.texto-secundario { color:var(--text-soft); }
+
+/* LOGIN Y PANEL */
+.login-box { max-width:510px; margin:3rem auto; }
+.panel-box { padding:0; overflow:hidden; }
+.panel-box.oculto, .oculto { display:none !important; }
+.panel-header { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.35rem 1.5rem; background:linear-gradient(135deg,#1a1a1a,#111); border-bottom:1px solid var(--border); }
+.panel-tabs { display:flex; gap:0.4rem; padding:0.7rem 1rem; overflow-x:auto; background:#101010; border-bottom:1px solid var(--border); }
+.tab-btn { flex-shrink:0; display:inline-flex; gap:0.45rem; padding:0.65rem 0.9rem; color:var(--text-soft); background:transparent; border:none; border-radius:9px; font-size:0.84rem; font-weight:750; cursor:pointer; transition:all var(--transition); }
+.tab-btn.active { color:white; background:linear-gradient(135deg,var(--primary-dark),var(--primary)); box-shadow:0 5px 13px rgba(0,0,0,0.35); }
+.tab-contenido { display:none; padding:1.5rem; animation:aparecer 0.3s ease; }
+.tab-contenido.active { display:block; }
+
+/* NUEVO - IMAGENES MEDIDAS */
+.campo-imagenes { padding:1.2rem; margin-top:0.5rem; background:#111; border:2px dashed #4a3a2f; border-radius:var(--radius); transition:all var(--transition); }
+.campo-imagenes:hover { border-color:var(--primary); background:#17120f; }
+.label-imagenes { display:block; margin-bottom:0.65rem; font-weight:800; }
+.label-imagenes i { color:var(--primary-light); margin-right:0.25rem; }
+.campo-imagenes small { color:var(--text-muted); font-size:0.78rem; }
+.preview-imagenes { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:0.8rem; margin-top:1rem; }
+.preview-imagen { position:relative; height:110px; overflow:hidden; background:#202020; border:1px solid var(--border); border-radius:10px; box-shadow:var(--shadow-sm); }
+.preview-imagen img { width:100%; height:100%; object-fit:cover; }
+
+/* NUEVO - FACTURAS */
+.fila-precios { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.descuento-automatico { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.95rem 1rem; color:#65d28d; background:var(--success-bg); border:1px solid #245c38; border-radius:10px; }
+.descuento-automatico strong { font-size:1.45rem; font-weight:900; }
+.badge-jefe { display:inline-flex; padding:0.35rem 0.7rem; color:#e7bb62; background:linear-gradient(135deg,#2b2111,#21180b); border:1px solid #705522; border-radius:999px; font-size:0.72rem; font-weight:850; }
+.lista-admin { display:grid; gap:0.8rem; margin-top:1rem; }
+.campo-password-wrapper { position:relative; }
+.campo-password-wrapper input { padding-right:3rem; }
+.btn-toggle-pass { position:absolute; top:50%; right:8px; width:34px; height:34px; display:flex; align-items:center; justify-content:center; transform:translateY(-50%); color:var(--text-soft); background:transparent; border:none; border-radius:7px; cursor:pointer; }
+
+/* ANIMACION */
+@keyframes aparecer { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+#msgError { color:var(--danger) !important; font-size:0.85rem; font-weight:600; margin-top:1rem; }
+
+@media (max-width:650px){
+  .navbar { flex-direction:column; gap:0.7rem; padding:0.85rem 3%; }
+  .grid-productos { grid-template-columns:1fr; }
+  .fila-precios { grid-template-columns:1fr; }
+  .panel-header { flex-direction:column; align-items:flex-start; }
+  .hero { min-height:450px; padding:3rem 1.3rem; }
+}

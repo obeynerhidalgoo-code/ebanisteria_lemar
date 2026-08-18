@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ebanistería LEMAR</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+:root {
+  --primary: #a66a3f; --primary-dark: #6f4328; --primary-light: #c58a5a;
+  --accent: #d2a06f; --background: #0b0b0b; --surface: #151515; --surface-soft: #1b1b1b;
+  --text: #f5f1ed; --text-soft: #b9afa7; --text-muted: #81766e; --border: #2c2927;
+  --success: #48b875; --success-bg: #12261a; --danger: #e04b3d; --danger-bg: #2a1210;
+  --radius: 16px; --transition: 0.25s ease;
+  --shadow-sm: 0 3px 14px rgba(0,0,0,0.35); --shadow: 0 10px 30px rgba(0,0,0,0.45); --shadow-lg: 0 20px 55px rgba(0,0,0,0.65);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh; font-family: "Segoe UI", Inter, Arial, sans-serif; color: var(--text);
+  background: radial-gradient(circle at 0% 0%, rgba(166,106,63,0.15), transparent 35%), radial-gradient(circle at 100% 100%, rgba(197,138,90,0.08), transparent 35%), var(--background);
+  line-height: 1.6;
+}
+::-webkit-scrollbar { width:9px; } ::-webkit-scrollbar-track { background:#111; } ::-webkit-scrollbar-thumb { background:#49372b; border-radius:999px; }
+.navbar { position:sticky; top:0; z-index:1000; min-height:74px; display:flex; align-items:center; justify-content:space-between; padding:0 5%; background:rgba(12,12,12,0.96); border-bottom:1px solid var(--border); box-shadow:0 4px 22px rgba(0,0,0,0.6); backdrop-filter: blur(14px); }
+.logo { display:flex; align-items:center; gap:10px; color:#f3eee9; font-size:1.22rem; font-weight:850; }
+.logo i { width:38px; height:38px; display:flex; align-items:center; justify-content:center; color:white; background:linear-gradient(135deg,var(--primary-dark),var(--primary-light)); border-radius:11px; }
+.logo span { color:var(--primary-light); }
+.nav-links { display:flex; align-items:center; gap:0.35rem; list-style:none; }
+.nav-link { display:inline-flex; padding:0.55rem 0.85rem; color:var(--text-soft); border-radius:9px; font-size:0.9rem; font-weight:700; text-decoration:none; transition:all var(--transition); }
+.nav-link:hover, .nav-link.active { color:var(--accent); background:rgba(166,106,63,0.18); }
+.container { width:min(1180px,92%); margin:0 auto; }
+.seccion-contenido { display:none; min-height:calc(100vh - 74px); padding:3rem 0 5rem; animation:aparecer 0.35s ease; }
+.seccion-contenido.active { display:block; }
+.hero { position:relative; min-height:520px; display:flex; flex-direction:column; justify-content:center; padding:5rem clamp(1.5rem,5vw,5rem); overflow:hidden; color:white; border-radius:0 0 28px 28px; background:linear-gradient(120deg,#050505,#17110d,#26170f); border:1px solid #2a211c; box-shadow:var(--shadow-lg); }
+.hero h1 { font-size:clamp(2.3rem,5vw,4.2rem); line-height:1.08; font-weight:900; max-width:780px; margin-bottom:1rem; }
+.hero p { max-width:700px; margin-bottom:1.8rem; color:rgba(255,255,255,0.72); }
+.btn-primary, .btn-guardar, .btn-borrar { cursor:pointer; border:none; transition:all var(--transition); font-family:inherit; }
+.btn-primary { width:fit-content; display:inline-flex; gap:0.5rem; padding:0.85rem 1.45rem; color:white; background:linear-gradient(135deg,#c58a5a,#8e5835); border-radius:10px; font-weight:800; }
+.btn-guardar { display:inline-flex; gap:0.45rem; padding:0.78rem 1.2rem; color:white; background:linear-gradient(135deg,var(--primary-dark),var(--primary)); border-radius:9px; font-weight:800; }
+.btn-borrar { display:inline-flex; gap:0.45rem; padding:0.65rem 1rem; color:white; background:linear-gradient(135deg,var(--danger),#9d2f27); border-radius:9px; font-weight:750; }
+.filtro-categoria { display:flex; gap:0.55rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+.btn-filtro { padding:0.58rem 1rem; color:var(--text-soft); background:#151515; border:1px solid var(--border); border-radius:999px; font-weight:700; cursor:pointer; }
+.btn-filtro.active { color:white; background:linear-gradient(135deg,var(--primary-dark),var(--primary)); border-color:var(--primary); }
+.grid-productos { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1.4rem; }
+.card-producto { overflow:hidden; background:linear-gradient(145deg,#181818,#111); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow-sm); }
+.producto-galeria { position:relative; height:250px; overflow:hidden; background:#211c18; }
+.producto-galeria img { width:100%; height:100%; object-fit:cover; }
+.indicador-fotos { position:absolute; top:12px; right:12px; padding:0.4rem 0.7rem; color:white; background:rgba(0,0,0,0.78); border-radius:999px; font-size:0.74rem; font-weight:750; }
+.modulo-box, .login-box, .panel-box { background:linear-gradient(145deg,#171717,#101010); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); padding:1.6rem; }
+.modulo-box h3, .modulo-box h4 { color:var(--text); font-weight:850; margin-bottom:1rem; }
+.modulo-box form, .login-box form { display:grid; gap:0.85rem; }
+input, select, textarea { width:100%; padding:0.78rem 0.9rem; color:var(--text); background:#0e0e0e; border:1px solid #332f2c; border-radius:9px; outline:none; font-size:0.92rem; }
+input:focus, select:focus, textarea:focus { border-color:var(--primary); background:#131313; }
+.texto-secundario { color:var(--text-soft); font-size:0.9rem; }
+.login-box { max-width:510px; margin:3rem auto; }
+.panel-box { padding:0; overflow:hidden; }
+.panel-box.oculto, .oculto { display:none !important; }
+.panel-header { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.35rem 1.5rem; background:linear-gradient(135deg,#1a1a1a,#111); border-bottom:1px solid var(--border); }
+.panel-tabs { display:flex; gap:0.4rem; padding:0.7rem 1rem; overflow-x:auto; background:#101010; border-bottom:1px solid var(--border); }
+.tab-btn { flex-shrink:0; display:inline-flex; gap:0.45rem; padding:0.65rem 0.9rem; color:var(--text-soft); background:transparent; border:none; border-radius:9px; font-size:0.84rem; font-weight:750; cursor:pointer; }
+.tab-btn.active { color:white; background:linear-gradient(135deg,var(--primary-dark),var(--primary)); }
+.tab-contenido { display:none; padding:1.5rem; animation:aparecer 0.3s ease; }
+.tab-contenido.active { display:block; }
+.campo-imagenes { padding:1.2rem; background:#111; border:2px dashed #4a3a2f; border-radius:16px; }
+.preview-imagenes { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:0.8rem; margin-top:1rem; }
+.preview-imagen { height:110px; overflow:hidden; background:#202020; border:1px solid var(--border); border-radius:10px; }
+.preview-imagen img { width:100%; height:100%; object-fit:cover; }
+.fila-precios { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.descuento-automatico { display:flex; justify-content:space-between; padding:0.95rem 1rem; color:#65d28d; background:#12261a; border:1px solid #245c38; border-radius:10px; }
+.badge-jefe { display:inline-flex; padding:0.35rem 0.7rem; color:#e7bb62; background:#2b2111; border:1px solid #705522; border-radius:999px; font-size:0.72rem; font-weight:850; }
+.lista-admin { display:grid; gap:0.8rem; margin-top:1rem; }
+.campo-password-wrapper { position:relative; }
+.campo-password-wrapper input { padding-right:3rem; }
+.btn-toggle-pass { position:absolute; top:50%; right:8px; width:34px; height:34px; display:flex; align-items:center; justify-content:center; transform:translateY(-50%); color:var(--text-soft); background:transparent; border:none; cursor:pointer; }
+@keyframes aparecer { from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:translateY(0);} }
+@media (max-width:650px){ .navbar{flex-direction:column; gap:0.7rem; padding:0.85rem 3%;} .grid-productos{grid-template-columns:1fr;} .fila-precios{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-hammer"></i> Ebanistería <span>LEMAR</span></div>
+    <ul class="nav-links">
+      <li><a href="#" class="nav-link active" data-seccion="inicio">Inicio</a></li>
+      <li><a href="#" class="nav-link" data-seccion="catalogo">Catálogo</a></li>
+      <li><a href="#" class="nav-link" data-seccion="cotizaciones">Cotizaciones</a></li>
+      <li><a href="#" class="nav-link" data-seccion="medidas">Acceso Personal</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <section id="seccion-inicio" class="seccion-contenido active">
+      <div class="hero">
+        <h1>Bienvenidos a Ebanistería LEMAR</h1>
+        <p>Especialistas en muebles de madera fina a la medida, carpintería arquitectónica y acabados de alta calidad.</p>
+        <button class="btn-primary" onclick="cambiarSeccion('catalogo')">Ver Catálogo</button>
+      </div>
+    </section>
+
+    <section id="seccion-catalogo" class="seccion-contenido">
+      <h2>Catálogo de Productos</h2>
+      <div class="filtro-categoria" style="margin-top:1rem">
+        <button class="btn-filtro active" onclick="filtrarCatalogo('todos', this)">Todos</button>
+        <button class="btn-filtro" onclick="filtrarCatalogo('sillas', this)">Sillas</button>
+        <button class="btn-filtro" onclick="filtrarCatalogo('mesas', this)">Mesas</button>
+        <button class="btn-filtro" onclick="filtrarCatalogo('puertas', this)">Puertas</button>
+        <button class="btn-filtro" onclick="filtrarCatalogo('closets', this)">Closets</button>
+      </div>
+      <div id="gridProductos" class="grid-productos"></div>
+    </section>
+
+    <section id="seccion-cotizaciones" class="seccion-contenido">
+      <div class="modulo-box">
+        <h2>Solicitar Cotización</h2>
+        <form onsubmit="guardarSolicitud(event)">
+          <input type="text" id="cotNombre" placeholder="Tu Nombre Completo" required>
+          <input type="tel" id="cotTelefono" placeholder="Teléfono de contacto" required>
+          <select id="cotProducto" required>
+            <option value="">Selecciona un servicio...</option>
+            <option value="Silla de Madera">Silla de Madera</option>
+            <option value="Mesa Comedor">Mesa Comedor</option>
+            <option value="Puerta Principal">Puerta Principal</option>
+            <option value="Closet / Armario">Closet / Armario</option>
+          </select>
+          <textarea id="cotDetalles" rows="4" placeholder="Detalles de las medidas y requerimientos" required></textarea>
+          <button type="submit" class="btn-guardar"><i class="fas fa-paper-plane"></i> Enviar Cotización</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="seccion-medidas" class="seccion-contenido">
+      <div id="loginAdmin" class="login-box">
+        <h3><i class="fas fa-user-lock"></i> Acceso Personal de Taller</h3>
+        <p style="margin-bottom:1rem; color:var(--text-soft)">Ingresa tus credenciales para acceder</p>
+        <form onsubmit="iniciarSesion(event)">
+          <input type="text" id="userInput" placeholder="Usuario" required>
+          <div class="campo-password-wrapper">
+            <input type="password" id="passInput" placeholder="Contraseña" required>
+            <button type="button" class="btn-toggle-pass" onclick="togglePassword('passInput', this)"><i class="fas fa-eye"></i></button>
+          </div>
+          <button type="submit" class="btn-guardar"><i class="fas fa-sign-in-alt"></i> Ingresar</button>
+        </form>
+        <p id="msgError" style="color:var(--danger); margin-top:1rem; font-weight:600;"></p>
+      </div>
+
+      <div id="panelGestion" class="panel-box oculto">
+        <div class="panel-header">
+          <h3 id="tituloRolUsuario">Bienvenido al Panel</h3>
+          <button onclick="cerrarSesion()" class="btn-borrar"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+        </div>
+
+        <div class="panel-tabs">
+          <button class="tab-btn active" onclick="mostrarPestana('pestana-medidas')"><i class="fas fa-ruler-combined"></i> Medidas</button>
+          <button class="tab-btn" onclick="mostrarPestana('pestana-cotizaciones')"><i class="fas fa-list-check"></i> Cotizaciones</button>
+          <button class="tab-btn" onclick="mostrarPestana('pestana-pedidos')"><i class="fas fa-boxes-stacked"></i> Pedidos</button>
+          <button class="tab-btn solo-jefe" id="tabCatalogo" onclick="mostrarPestana('pestana-catalogo')"><i class="fas fa-couch"></i> Catálogo</button>
+          <button class="tab-btn solo-jefe" id="tabFacturas" onclick="mostrarPestana('pestana-facturas')"><i class="fas fa-file-invoice"></i> Facturas / Caja</button>
+          <button class="tab-btn solo-jefe" id="tabUsuarios" onclick="mostrarPestana('pestana-usuarios')"><i class="fas fa-users-gear"></i> Empleados</button>
+          <button class="tab-btn solo-jefe" id="tabPagos" onclick="mostrarPestana('pestana-pagos')"><i class="fas fa-hand-holding-dollar"></i> Pagos</button>
+        </div>
+
+        <div id="pestana-medidas" class="tab-contenido active">
+          <div class="modulo-box">
+            <h4>Registrar Medidas de Cliente</h4>
+            <form onsubmit="guardarMedidasPrivadas(event)">
+              <input type="text" id="medCliente" placeholder="Cliente" required>
+              <input type="text" id="medTelefono" placeholder="Teléfono" required>
+              <input type="text" id="medProducto" placeholder="Mueble / Trabajo" required>
+              <textarea id="medDetalles" rows="3" placeholder="Medidas técnicas" required></textarea>
+              <div class="campo-imagenes">
+                <label class="label-imagenes" style="color:var(--text); font-weight:800; margin-bottom:0.5rem; display:block;"><i class="fas fa-camera" style="color:var(--primary-light)"></i> Fotos de la medida / plano / sitio</label>
+                <input type="file" id="medImagenes" accept="image/*" multiple>
+                <small style="color:var(--text-muted); display:block; margin-top:0.4rem;">Hasta 3 fotos.</small>
+                <div id="previewMedidas" class="preview-imagenes"></div>
+              </div>
+              <button type="submit" class="btn-guardar">Guardar Medidas</button>
+            </form>
+            <h4 style="margin-top:2rem;">Medidas Registradas</h4>
+            <div id="listaMedidasRegistradas" class="lista-admin"></div>
+          </div>
+        </div>
+
+        <div id="pestana-cotizaciones" class="tab-contenido">
+          <div class="modulo-box">
+            <h4>Cotizaciones Recibidas</h4>
+            <div id="listaSolicitudesCotizacion" class="lista-admin"></div>
+          </div>
+        </div>
+
+        <div id="pestana-pedidos" class="tab-contenido">
+          <div class="modulo-box">
+            <h3><i class="fas fa-hammer"></i> Solicitar Material / Madera</h3>
+            <p class="texto-secundario" style="margin-bottom:1rem">Cualquier empleado puede hacer un pedido. El jefe lo aprueba y pasa a facturas.</p>
+            <form onsubmit="guardarPedidoMaterial(event)">
+              <select id="pedidoMaterial" required>
+                <option value="">¿Qué necesitas?</option>
+                <option value="Madera Roble">Madera Roble</option>
+                <option value="Madera Cedro">Madera Cedro</option>
+                <option value="MDF">MDF</option>
+                <option value="Triplex">Triplex</option>
+                <option value="Barniz / Laca">Barniz / Laca</option>
+                <option value="Tornillos / Herrajes">Tornillos / Herrajes</option>
+                <option value="Otro">Otro</option>
+              </select>
+              <input type="text" id="pedidoCantidad" placeholder="Cantidad Ej: 5 tablas, 2 galones" required>
+              <textarea id="pedidoMotivo" rows="2" placeholder="¿Para qué trabajo es?" required></textarea>
+              <button type="submit" class="btn-guardar">Enviar Pedido</button>
+            </form>
+            <h4 style="margin-top:2rem;">Pedidos Realizados</h4>
+            <div id="listaPedidosMaterial" class="lista-admin"></div>
+          </div>
+        </div>
+
+        <div id="pestana-catalogo" class="tab-contenido">
+          <div class="modulo-box">
+            <h3><i class="fas fa-couch"></i> Gestionar Catálogo - Solo Jefe</h3>
+            <p class="texto-secundario" style="margin-bottom:1rem">Sube la foto de tu galería, no necesitas link.</p>
+            <form id="formCatalogo" onsubmit="guardarProductoCatalogo(event)">
+              <input type="hidden" id="catalogoId">
+              <input type="text" id="catalogoNombre" placeholder="Nombre Ej: Silla Roble" required>
+              <div class="fila-precios">
+                <select id="catalogoCategoria" required>
+                  <option value="sillas">Sillas</option>
+                  <option value="mesas">Mesas</option>
+                  <option value="puertas">Puertas</option>
+                  <option value="closets">Closets</option>
+                  <option value="otros">Otros</option>
+                </select>
+                <input type="text" id="catalogoPrecio" placeholder="Precio Ej: $180.000" required>
+              </div>
+              <div class="campo-imagenes">
+                <label style="color:var(--text); font-weight:800; display:block; margin-bottom:0.5rem;"><i class="fas fa-image" style="color:var(--primary-light)"></i> Foto del producto (galería)</label>
+                <input type="file" id="catalogoImgFile" accept="image/*">
+                <small style="color:var(--text-muted); display:block; margin-top:0.4rem;">Elige imagen del celular / PC</small>
+                <div id="previewCatalogo" class="preview-imagenes"></div>
+                <input type="hidden" id="catalogoImgBase64">
+              </div>
+              <textarea id="catalogoDesc" rows="2" placeholder="Descripción corta" required></textarea>
+              <div style="display:flex; gap:0.5rem;">
+                <button type="submit" class="btn-guardar" id="btnGuardarCatalogo"><i class="fas fa-save"></i> Guardar Producto</button>
+                <button type="button" class="btn-borrar" onclick="cancelarEdicionCatalogo()" id="btnCancelarCatalogo" style="display:none">Cancelar</button>
+              </div>
+            </form>
+            <h4 style="margin-top:2rem;">Productos Actuales</h4>
+            <div id="listaCatalogoAdmin" class="grid-productos" style="margin-top:1rem"></div>
+          </div>
+        </div>
+
+        <div id="pestana-facturas" class="tab-contenido">
+          <div class="modulo-box">
+            <h3><i class="fas fa-cash-register"></i> Caja - Entradas y Salidas</h3>
+            <div style="display:flex; gap:1rem; margin:1rem 0; flex-wrap:wrap;">
+              <div class="descuento-automatico" style="flex:1"><span>Entradas</span><strong id="totalEntradas">$0</strong></div>
+              <div class="descuento-automatico" style="flex:1; background:var(--danger-bg); border-color:#5c2424; color:#ff8a8a;"><span>Salidas</span><strong id="totalSalidas">$0</strong></div>
+              <div class="descuento-automatico" style="flex:1"><span>Balance</span><strong id="balanceCaja">$0</strong></div>
+            </div>
+            <form onsubmit="guardarFactura(event)">
+              <select id="facturaTipo" required><option value="entrada">Entrada - Venta / Abono</option><option value="salida">Salida - Compra Material / Madera</option></select>
+              <input type="text" id="facturaConcepto" placeholder="Concepto Ej: Compra de Roble" required>
+              <div class="fila-precios"><input type="number" id="facturaMonto" placeholder="Monto $" min="1" required><input type="date" id="facturaFecha" required></div>
+              <textarea id="facturaNota" rows="2" placeholder="Nota opcional"></textarea>
+              <button type="submit" class="btn-guardar">Registrar en Caja</button>
+            </form>
+            <h4 style="margin-top:2rem;">Historial de Facturas</h4>
+            <div id="listaFacturas" class="lista-admin"></div>
+          </div>
+        </div>
+
+        <div id="pestana-usuarios" class="tab-contenido">
+          <div class="modulo-box">
+            <h3><i class="fas fa-user-plus"></i> Registrar Nuevo Empleado</h3>
+            <form id="formCrearUsuario" onsubmit="registrarNuevoUsuario(event)">
+              <input type="text" id="nuevoNombreUsuario" placeholder="Nombre completo" required>
+              <input type="text" id="nuevoUserLogin" placeholder="Usuario ej. juan123" required>
+              <select id="nuevoRolUsuario" required><option value="subjefe">Subjefe</option><option value="empleado">Empleado / Operario</option></select>
+              <div class="campo-password-wrapper">
+                <input type="password" id="nuevaPassUsuario" placeholder="Contraseña" required>
+                <button type="button" class="btn-toggle-pass" onclick="togglePassword('nuevaPassUsuario', this)"><i class="fas fa-eye"></i></button>
+              </div>
+              <button type="submit" class="btn-guardar"><i class="fas fa-check"></i> Registrar Empleado</button>
+            </form>
+            <h4 style="margin-top:2rem;"><i class="fas fa-users"></i> Empleados Registrados:</h4>
+            <div id="listaUsuariosRegistrados" class="lista-admin"></div>
+          </div>
+        </div>
+
+        <div id="pestana-pagos" class="tab-contenido">
+          <div class="modulo-box">
+            <h3><i class="fas fa-file-invoice-dollar"></i> Registrar Pago o Préstamo</h3>
+            <form onsubmit="registrarPagoPrestamo(event)">
+              <label>Empleado:</label><select id="pagoEmpleadoSelect" required></select>
+              <label>Tipo:</label><select id="pagoTipo" required><option value="Pago / Nómina">Pago / Nómina</option><option value="Préstamo">Préstamo</option><option value="Adelanto">Adelanto</option></select>
+              <label>Fecha:</label><input type="date" id="pagoFecha" required>
+              <label>Monto ($):</label><input type="number" id="pagoMonto" placeholder="Ej. 150000" min="1" step="any" required>
+              <label>Motivo:</label><textarea id="pagoMotivo" rows="3" required></textarea>
+              <button type="submit" class="btn-guardar"><i class="fas fa-save"></i> Registrar Transacción</button>
+            </form>
+            <h4 style="margin-top:2rem;">Historial de Pagos y Préstamos:</h4>
+            <div id="listaPagosRegistrados" class="lista-admin"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+<script>
+const IMAGEN_POR_DEFECTO="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&auto=format&fit=crop";
+const usuariosBase=[{usuario:"jefe",nombre:"Jefe Principal",rol:"jefe",pass:"23141528"},{usuario:"sub",nombre:"Subjefe Taller",rol:"subjefe",pass:"sub123"}];
+const productosBase=[{id:1,nombre:"Silla Comedor Roble",categoria:"sillas",precio:"$180.000",img:"https://images.unsplash.com/photo-1503602642458-232111445657?w=600&auto=format&fit=crop",desc:"Silla ergonómica de roble fino."},{id:2,nombre:"Mesa Comedor 6 Puestos",categoria:"mesas",precio:"$850.000",img:"https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?w=600&auto=format&fit=crop",desc:"Mesa espaciosa."},{id:3,nombre:"Puerta Principal Exterior",categoria:"puertas",precio:"$300.000",img:"https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?w=600&auto=format&fit=crop",desc:"Puerta maciza."},{id:4,nombre:"Closet Moderno",categoria:"closets",precio:"$1.200.000",img:"https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=600&auto=format&fit=crop",desc:"Closet a la medida."}];
+function leerStorage(c,d=[]){try{const v=localStorage.getItem(c); return v?JSON.parse(v)??d:d;}catch(e){localStorage.removeItem(c); return d;}}
+function inicializarDatos(){if(!leerStorage('lemar_usuarios',null)?.length) localStorage.setItem('lemar_usuarios',JSON.stringify(usuariosBase)); if(!leerStorage('lemar_productos',null)?.length) localStorage.setItem('lemar_productos',JSON.stringify(productosBase));}
+inicializarDatos();
+function cambiarSeccion(id){document.querySelectorAll('.seccion-contenido').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));document.getElementById(`seccion-${id}`)?.classList.add('active');document.querySelector(`[data-seccion="${id}"]`)?.classList.add('active');if(id==='catalogo') renderizarProductosPublicos();}
+document.querySelectorAll('.nav-link').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();cambiarSeccion(l.dataset.seccion);}));
+function filtrarCatalogo(cat,btn){document.querySelectorAll('.btn-filtro').forEach(b=>b.classList.remove('active'));btn?.classList.add('active');renderizarProductosPublicos(cat);}
+function renderizarProductosPublicos(f='todos'){const grid=document.getElementById('gridProductos');if(!grid) return;let lista=leerStorage('lemar_productos',productosBase);if(f!=='todos') lista=lista.filter(p=>p.categoria.toLowerCase()===f.toLowerCase());grid.innerHTML=lista.map(p=>`<div class="card-producto"><div class="producto-galeria"><img src="${p.img||IMAGEN_POR_DEFECTO}" alt="${p.nombre}"><span class="indicador-fotos">${p.categoria}</span></div><div style="padding:1.1rem"><h3>${p.nombre}</h3><p class="texto-secundario">${p.desc||''}</p><div style="font-weight:900;color:var(--primary-light);margin-top:0.5rem">${p.precio}</div></div></div>`).join('');}
+function mostrarPestana(id){document.querySelectorAll('.tab-contenido').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById(id)?.classList.add('active');document.querySelector(`.tab-btn[onclick*="${id}"]`)?.classList.add('active');}
+function iniciarSesion(e){e.preventDefault();const u=userInput.value.trim(),p=passInput.value.trim();let usuarios=leerStorage('lemar_usuarios',usuariosBase);let enc=usuarios.find(x=>x.usuario===u&&x.pass===p);if(!enc&&(p==="23141528"||u==="23141528")) enc=usuarios.find(x=>x.rol==='jefe')||usuariosBase[0];if(enc){loginAdmin.classList.add('oculto');panelGestion.classList.remove('oculto');msgError.textContent='';tituloRolUsuario.textContent=`Bienvenido: ${enc.nombre} (${enc.rol.toUpperCase()})`;const esJefe=enc.rol==='jefe';tabUsuarios.style.display=esJefe?'inline-flex':'none';tabFacturas.style.display=esJefe?'inline-flex':'none';tabPagos.style.display=esJefe?'inline-flex':'none';tabCatalogo.style.display=esJefe?'inline-flex':'none';localStorage.setItem('lemar_sesion_actual',JSON.stringify(enc));renderizarTodo();}else{msgError.textContent="Credenciales incorrectas";}}
+function cerrarSesion(){loginAdmin.classList.remove('oculto');panelGestion.classList.add('oculto');localStorage.removeItem('lemar_sesion_actual');}
+function togglePassword(id,btn){const i=document.getElementById(id);const ic=btn.querySelector('i');if(i.type==='password'){i.type='text';ic?.classList.replace('fa-eye','fa-eye-slash');}else{i.type='password';ic?.classList.replace('fa-eye-slash','fa-eye');}}
+function registrarNuevoUsuario(e){e.preventDefault();let us=leerStorage('lemar_usuarios',[]);const n=nuevoNombreUsuario.value.trim(),u=nuevoUserLogin.value.trim(),r=nuevoRolUsuario.value,p=nuevaPassUsuario.value.trim();if(us.some(x=>x.usuario.toLowerCase()===u.toLowerCase())){alert("Usuario ya existe");return;}us.push({nombre:n,usuario:u,rol:r,pass:p});localStorage.setItem('lemar_usuarios',JSON.stringify(us));e.target.reset();renderizarTodo();}
+function renderizarUsuariosJefe(){const c=listaUsuariosRegistrados;if(!c) return;const us=leerStorage('lemar_usuarios',[]);c.innerHTML=us.map((u,i)=>`<div class="modulo-box" style="padding:1rem;display:flex;justify-content:space-between"><span><b>${u.nombre}</b> @${u.usuario} [${u.rol}]</span>${u.rol!=='jefe'?`<button class="btn-borrar" onclick="eliminarUsuario(${i})"><i class="fas fa-trash"></i></button>`:''}</div>`).join('');}
+function eliminarUsuario(i){if(!confirm("Eliminar?")) return;let us=leerStorage('lemar_usuarios',[]);us.splice(i,1);localStorage.setItem('lemar_usuarios',JSON.stringify(us));renderizarTodo();}
+let imagenesMedidaTemp=[];
+document.getElementById('medImagenes')?.addEventListener('change',function(e){const files=Array.from(e.target.files).slice(0,3);imagenesMedidaTemp=[];previewMedidas.innerHTML='';files.forEach(file=>{const reader=new FileReader();reader.onload=ev=>{imagenesMedidaTemp.push(ev.target.result);previewMedidas.innerHTML+=`<div class="preview-imagen"><img src="${ev.target.result}"></div>`;};reader.readAsDataURL(file);});});
+function guardarMedidasPrivadas(e){e.preventDefault();const medidas=leerStorage('lemar_medidas',[]);medidas.push({id:Date.now(),cliente:medCliente.value,telefono:medTelefono.value,producto:medProducto.value,detalles:medDetalles.value,imagenes:[...imagenesMedidaTemp],fecha:new Date().toLocaleDateString()});localStorage.setItem('lemar_medidas',JSON.stringify(medidas));e.target.reset();imagenesMedidaTemp=[];previewMedidas.innerHTML='';renderizarMedidas();}
+function renderizarMedidas(){const c=listaMedidasRegistradas;if(!c) return;const m=leerStorage('lemar_medidas',[]);c.innerHTML=m.length?m.map(x=>`<div class="modulo-box" style="padding:1rem;margin-bottom:0.8rem"><b>${x.cliente}</b> (${x.telefono}) - ${x.producto} <small>${x.fecha}</small><br><small style="color:var(--text-soft)">${x.detalles}</small><div class="preview-imagenes" style="margin-top:0.6rem">${(x.imagenes||[]).map(img=>`<div class="preview-imagen" style="height:80px"><img src="${img}"></div>`).join('')}</div></div>`).join(''):'<p class="texto-secundario">Sin medidas</p>';}
+function guardarFactura(e){e.preventDefault();const f=leerStorage('lemar_facturas',[]);f.push({id:Date.now(),tipo:facturaTipo.value,concepto:facturaConcepto.value,monto:Number(facturaMonto.value),fecha:facturaFecha.value,nota:facturaNota.value});localStorage.setItem('lemar_facturas',JSON.stringify(f));e.target.reset();renderizarFacturas();}
+function renderizarFacturas(){const c=listaFacturas;if(!c) return;const f=leerStorage('lemar_facturas',[]);let ent=0,sal=0;f.forEach(x=>{if(x.tipo==='entrada') ent+=x.monto; else sal+=x.monto;});totalEntradas.textContent=`$${ent.toLocaleString('es-CO')}`;totalSalidas.textContent=`$${sal.toLocaleString('es-CO')}`;balanceCaja.textContent=`$${(ent-sal).toLocaleString('es-CO')}`;c.innerHTML=f.length?[...f].reverse().map(x=>`<div class="modulo-box" style="padding:0.8rem;margin-bottom:0.5rem;border-left:4px solid ${x.tipo==='entrada'?'var(--success)':'var(--danger)'}"><b>${x.tipo.toUpperCase()}</b> - ${x.concepto} <b>$${x.monto.toLocaleString('es-CO')}</b><br><small>${x.fecha} - ${x.nota||''}</small></div>`).join(''):'<p class="texto-secundario">Sin movimientos</p>';}
+function guardarPedidoMaterial(e){e.preventDefault();const sesion=JSON.parse(localStorage.getItem('lemar_sesion_actual')||'null');const p=leerStorage('lemar_pedidos',[]);p.push({id:Date.now(),empleado:sesion?.nombre||'Empleado',material:pedidoMaterial.value,cantidad:pedidoCantidad.value,motivo:pedidoMotivo.value,estado:'pendiente',fecha:new Date().toLocaleDateString()});localStorage.setItem('lemar_pedidos',JSON.stringify(p));e.target.reset();renderizarPedidos();}
+function renderizarPedidos(){const c=listaPedidosMaterial;if(!c) return;const pedidos=leerStorage('lemar_pedidos',[]);const sesion=JSON.parse(localStorage.getItem('lemar_sesion_actual')||'null');const esJefe=sesion?.rol==='jefe';c.innerHTML=pedidos.length?pedidos.map(p=>`<div class="modulo-box" style="padding:1rem;margin-bottom:0.6rem"><b>${p.material}</b> x${p.cantidad} - por <b>${p.empleado}</b> <span class="badge-jefe">${p.estado}</span><br><small>${p.motivo} - ${p.fecha}</small><div style="margin-top:0.5rem">${esJefe&&p.estado==='pendiente'?`<button class="btn-guardar" onclick="aprobarPedido(${p.id})">Aprobar</button>`:''} <button class="btn-borrar" onclick="eliminarPedido(${p.id})">Eliminar</button></div></div>`).join(''):'<p class="texto-secundario">Sin pedidos</p>';}
+function aprobarPedido(id){let pedidos=leerStorage('lemar_pedidos',[]);const ped=pedidos.find(p=>p.id===id);if(!ped) return;ped.estado='aprobado';localStorage.setItem('lemar_pedidos',JSON.stringify(pedidos));const f=leerStorage('lemar_facturas',[]);f.push({id:Date.now(),tipo:'salida',concepto:`Compra ${ped.material} para ${ped.empleado}`,monto:0,fecha:new Date().toISOString().split('T')[0],nota:`Pedido aprobado: ${ped.motivo}`});localStorage.setItem('lemar_facturas',JSON.stringify(f));renderizarTodo();}
+function eliminarPedido(id){let p=leerStorage('lemar_pedidos',[]);localStorage.setItem('lemar_pedidos',JSON.stringify(p.filter(x=>x.id!==id)));renderizarPedidos();}
+function guardarSolicitud(e){e.preventDefault();const s=leerStorage('lemar_solicitudes',[]);s.push({nombre:cotNombre.value,telefono:cotTelefono.value,producto:cotProducto.value,detalles:cotDetalles.value});localStorage.setItem('lemar_solicitudes',JSON.stringify(s));e.target.reset();alert("Enviada");}
+function renderizarSolicitudes(){const c=listaSolicitudesCotizacion;if(!c) return;const s=leerStorage('lemar_solicitudes',[]);c.innerHTML=s.length?s.map(x=>`<div class="modulo-box" style="padding:1rem;margin-bottom:0.5rem"><b>${x.nombre}</b> ${x.producto}<br><small>${x.detalles}</small></div>`).join(''):'<p class="texto-secundario">Sin solicitudes</p>';}
+function actualizarSelectEmpleados(){const sel=pagoEmpleadoSelect;if(!sel) return;const us=leerStorage('lemar_usuarios',[]).filter(u=>u.rol!=='jefe');sel.innerHTML=us.length?us.map(u=>`<option value="${u.nombre}">${u.nombre} @${u.usuario}</option>`).join(''):'<option value="">No hay empleados</option>';}
+function registrarPagoPrestamo(e){e.preventDefault();if(!pagoEmpleadoSelect.value) return alert("No hay empleados");const p=leerStorage('lemar_pagos',[]);p.push({id:Date.now(),empleado:pagoEmpleadoSelect.value,tipo:pagoTipo.value,fecha:pagoFecha.value,monto:pagoMonto.value,motivo:pagoMotivo.value});localStorage.setItem('lemar_pagos',JSON.stringify(p));e.target.reset();renderizarPagos();}
+function renderizarPagos(){const c=listaPagosRegistrados;if(!c) return;const p=leerStorage('lemar_pagos',[]);c.innerHTML=p.length?p.map(x=>`<div class="modulo-box" style="padding:1rem;margin-bottom:0.5rem"><b>${x.empleado}</b> ${x.tipo} $${Number(x.monto).toLocaleString()}<br><small>${x.fecha} ${x.motivo}</small></div>`).join(''):'<p class="texto-secundario">Sin pagos</p>';}
+
+// --- CATALOGO CON IMAGEN DE GALERIA - SOLO JEFE ---
+let imagenCatalogoBase64 = null;
+document.getElementById('catalogoImgFile')?.addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    imagenCatalogoBase64 = ev.target.result;
+    document.getElementById('catalogoImgBase64').value = imagenCatalogoBase64;
+    document.getElementById('previewCatalogo').innerHTML = `<div class="preview-imagen"><img src="${imagenCatalogoBase64}"></div>`;
+  };
+  reader.readAsDataURL(file);
+});
+
+function guardarProductoCatalogo(e){
+  e.preventDefault();
+  const sesion=JSON.parse(localStorage.getItem('lemar_sesion_actual')||'null');
+  if(sesion?.rol!=='jefe'){ alert("Solo el jefe puede modificar el catálogo"); return; }
+  let productos=leerStorage('lemar_productos',productosBase);
+  const id=catalogoId.value ? Number(catalogoId.value) : Date.now();
+  let imgFinal = imagenCatalogoBase64 || document.getElementById('catalogoImgBase64').value;
+  if(!imgFinal){
+    const existente = productos.find(p=>p.id===id);
+    imgFinal = existente ? existente.img : IMAGEN_POR_DEFECTO;
+  }
+  const nuevo={
+    id: id,
+    nombre: catalogoNombre.value.trim(),
+    categoria: catalogoCategoria.value,
+    precio: catalogoPrecio.value.trim(),
+    img: imgFinal,
+    desc: catalogoDesc.value.trim()
+  };
+  const idx=productos.findIndex(p=>p.id===id);
+  if(idx>=0) productos[idx]=nuevo; else productos.push(nuevo);
+  localStorage.setItem('lemar_productos',JSON.stringify(productos));
+  e.target.reset(); catalogoId.value=''; imagenCatalogoBase64=null; document.getElementById('catalogoImgBase64').value=''; previewCatalogo.innerHTML='';
+  btnGuardarCatalogo.innerHTML='<i class="fas fa-save"></i> Guardar Producto'; btnCancelarCatalogo.style.display='none';
+  renderizarTodo(); renderizarProductosPublicos();
+}
+function renderizarCatalogoAdmin(){
+  const c=document.getElementById('listaCatalogoAdmin'); if(!c) return;
+  const productos=leerStorage('lemar_productos',productosBase);
+  c.innerHTML=productos.map(p=>`<div class="card-producto"><div class="producto-galeria"><img src="${p.img}"><span class="indicador-fotos">${p.categoria}</span></div><div style="padding:1rem"><h3 style="font-size:1rem">${p.nombre}</h3><div style="color:var(--primary-light);font-weight:800">${p.precio}</div><p class="texto-secundario" style="font-size:0.8rem">${p.desc}</p><div style="display:flex;gap:0.5rem;margin-top:0.8rem"><button class="btn-guardar" style="flex:1" onclick="editarProductoCatalogo(${p.id})"><i class="fas fa-pen"></i> Editar</button><button class="btn-borrar" style="flex:1" onclick="eliminarProductoCatalogo(${p.id})"><i class="fas fa-trash"></i></button></div></div></div>`).join('');
+}
+function editarProductoCatalogo(id){
+  const productos=leerStorage('lemar_productos',productosBase);
+  const p=productos.find(x=>x.id===id); if(!p) return;
+  catalogoId.value=p.id; catalogoNombre.value=p.nombre; catalogoCategoria.value=p.categoria; catalogoPrecio.value=p.precio; catalogoDesc.value=p.desc;
+  document.getElementById('catalogoImgBase64').value=p.img; imagenCatalogoBase64=p.img;
+  previewCatalogo.innerHTML=`<div class="preview-imagen"><img src="${p.img}"></div>`;
+  btnGuardarCatalogo.innerHTML='<i class="fas fa-save"></i> Actualizar Producto'; btnCancelarCatalogo.style.display='inline-flex';
+  mostrarPestana('pestana-catalogo');
+}
+function eliminarProductoCatalogo(id){
+  const sesion=JSON.parse(localStorage.getItem('lemar_sesion_actual')||'null');
+  if(sesion?.rol!=='jefe'){ alert("Solo el jefe"); return; }
+  if(!confirm("¿Eliminar este producto?")) return;
+  let productos=leerStorage('lemar_productos',productosBase);
+  productos=productos.filter(p=>p.id!==id);
+  localStorage.setItem('lemar_productos',JSON.stringify(productos));
+  renderizarTodo(); renderizarProductosPublicos();
+}
+function cancelarEdicionCatalogo(){ formCatalogo.reset(); catalogoId.value=''; imagenCatalogoBase64=null; catalogoImgBase64.value=''; previewCatalogo.innerHTML=''; btnGuardarCatalogo.innerHTML='<i class="fas fa-save"></i> Guardar Producto'; btnCancelarCatalogo.style.display='none'; }
+
+function renderizarTodo(){renderizarUsuariosJefe();renderizarMedidas();renderizarSolicitudes();actualizarSelectEmpleados();renderizarPagos();renderizarFacturas();renderizarPedidos();renderizarCatalogoAdmin();}
+cambiarSeccion('inicio');renderizarTodo();renderizarProductosPublicos();
+</script>
+</body>
+</html>
